@@ -39,10 +39,10 @@ retries automatically. If it keeps throttling, restart the sandbox to get a fres
 
 ## Output
 
-`output/smokebag_leads.csv` has 81 brand Instagram handles, none of them on the "All Leads" sent list. Every follower and ad count comes from Meta Ad Library data at the time of the run.
+`output/smokebag_leads.csv` has 100 brand Instagram handles, none of them on the "All Leads" sent list. Every follower and ad count comes from Meta Ad Library data at the time of the run.
 
-- **Tier A (23):** 20–80K IG followers and 20–50 active Meta ads.
-- **Tier B (47):** close miss, 12–110K followers and 12–80 ads.
+- **Tier A (33):** 20–80K IG followers and 20–50 active Meta ads.
+- **Tier B (56):** close miss, 12–110K followers and 12–80 ads.
 - **Tier C (11):** a strong fit for the brand profile but further outside the bands.
 
 Each row has the brand, IG handle and URL, followers, active ads, category, country, website, a 1–10 fit score, a hook and a DM opener.
