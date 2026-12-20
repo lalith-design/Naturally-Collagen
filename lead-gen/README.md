@@ -46,3 +46,19 @@ retries automatically. If it keeps throttling, restart the sandbox to get a fres
 - **Tier C (11):** a strong fit for the brand profile but further outside the bands.
 
 Each row has the brand, IG handle and URL, followers, active ads, category, country, website, a 1–10 fit score, a hook and a DM opener.
+
+## Daily batch (Dec 20, 2026)
+
+`output/leads_2026-12-20.csv` holds 104 leads (53 Tier A, 51 Tier B) under the loosened brief:
+US/UK/CA/AU plus Europe. Tier A = 20-80K IG followers and 20-80 active Meta ads; Tier B = 12-110K followers and 12-80 ads.
+It is also in the "Leads Dec 20" tab of the outreach sheet.
+
+How it ran:
+1. Research agents build candidate lists (brand, domain, IG guess, country, category), deduped against everything already sent or delivered.
+2. `verify.js` checks each brand in the Meta Ad Library (active ad count, IG followers and handle from the ad's page info).
+   It runs a "Saint Jane" canary when a streak of misses looks like Facebook throttling.
+3. Hits are filtered by hand: wrong-page matches, distributors and non-beauty brands are dropped.
+4. `compile.py hits.tsv meta.tsv out.csv` turns hits plus a per-brand meta file (country, category, product phrase) into sheet rows with tier, fit score, hook and DM opener.
+
+Facebook throttles one IP after roughly 100-160 lookups. When the canary fails, back up the state, restart the sandbox for a fresh IP, and resume; results resume by brand key.
+Europe (especially Poland, France, Italy, Spain, Germany, Greece) gives far more hits than US lists, where most mid-size brands run either 0 ads or 80+.

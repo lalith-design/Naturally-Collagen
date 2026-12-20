@@ -50,7 +50,7 @@ async function one(ctx, r) {
 (async () => { const b = await chromium.launch(); let i = 0;
   const worker = async () => { const ctx = await b.newContext({userAgent:UA, locale:'en-US'}); while (i < rows.length) { const r = rows[i++]; let res;
     let tries=0; while (true) { if (typeof global.nfStreak==='undefined') global.nfStreak=0; try { res = await one(ctx, r); } catch(e) { res = {key:r[0], brand:r[0], status:'error', err:e.message.slice(0,100)}; }
-      const throttled = res.status==='error' || (res.status==='ok' && !res.fb_page_name && !res.fb_url) || (res.status==='no_page_found' && !res.candidates && !res.search_ok) || (res.status==='no_page_found' && global.nfStreak>=6);
+      const throttled = res.status==='error' || (res.status==='ok' && !res.fb_page_name && !res.fb_url) || (res.status==='no_page_found' && !res.candidates && !res.search_ok) || (res.status==='no_page_found' && global.nfStreak>=6 && !(await (async()=>{ try { const c=await one(ctx,['Saint Jane','saintjanebeauty.com','saintjanebeauty']); const ok=c.status==='ok' && c.active_ads>0; console.log('CANARY', ok); if(ok) global.nfStreak=0; return ok; } catch(e){ return false; } })()));
       if (!throttled) { global.nfStreak = res.status==='no_page_found' ? global.nfStreak+1 : 0; break; } if (++tries>=3) { res.status='throttled_skip'; break; } console.log('THROTTLED, backing off', r[0]); global.nfStreak=0; await new Promise(z=>setTimeout(z, 120000)); }
     if (res.status==='throttled_skip') continue;
     if (res.status==='no_page_found' && !res.candidates && !res.search_ok) { await new Promise(z=>setTimeout(z, 1000)); continue; }
